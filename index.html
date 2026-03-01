@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ง้อแฟน – ขอเริ่มใหม่อย่างอ่อนโยน</title>
+  <meta name="description" content="หน้าเดียวโทนโรแมนติก พาสเทล อบอุ่น เพื่อขอเริ่มต้นใหม่อย่างจริงใจ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ---------------------------------------------------------
+       Base Theme
+       --------------------------------------------------------- */
+    :root {
+      --pink: #f8c8d8;
+      --pink-soft: #fde2e4;
+      --cream: #fff6ea;
+      --white: #ffffff;
+      --text: #2b2b2b;
+      --muted: #6b6b6b;
+      --accent: #ff9ab3;
+      --accent-2: #ffd1dc;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Prompt", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--cream), var(--white));
+      scroll-behavior: smooth;
+    }
+
+    main { display: block; width: 100%; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------------------------------------------------------
+       Sticky Header + Scroll Progress
+       --------------------------------------------------------- */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-weight: 600; color: #b55c6e; letter-spacing: 0.2px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .brand-badge {
+      padding: 4px 8px; border-radius: 999px; font-size: 12px;
+      background: #fff; border: 1px solid #ffdce3; color: #ad5b6d;
+    }
+    nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    nav a {
+      padding: 8px 12px; border-radius: 999px; font-size: 14px; color: var(--muted);
+    }
+    nav a:hover { background: #fff; color: #b55c6e; box-shadow: var(--shadow); }
+
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, #ff9ab3, #ffd1dc);
+      width: 0%; z-index: 40;
+      box-shadow: 0 2px 8px rgba(255, 154, 179, 0.6);
+    }
+
+    /* ---------------------------------------------------------
+       Hero Section
+       --------------------------------------------------------- */
+    .hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      padding: 24px; text-align: center;
+      background: linear-gradient(180deg, var(--pink-soft), var(--white));
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner { max-width: 820px; padding: 24px; }
+    .hero h1 {
+      font-size: clamp(28px, 6vw, 54px); line-height: 1.15;
+      margin: 12px 0; color: #b55c6e; letter-spacing: 0.2px;
+    }
+    .hero p {
+      font-size: clamp(16px, 3.8vw, 22px); color: var(--muted); margin: 10px 0 22px;
+    }
+    .btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      appearance: none; border: none; border-radius: 999px; padding: 12px 18px;
+      font-size: 15px; cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #6a3845; box-shadow: var(--shadow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost {
+      background: #fff; color: #b55c6e; border: 1px solid #ffdce3;
+    }
+    .btn-ghost:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+
+    /* subtle floating hearts in hero */
+    .float-heart {
+      position: absolute; color: #ff9ab3; opacity: 0.75; font-size: 18px;
+      text-shadow: 0 4px 12px rgba(255, 154, 179, 0.6);
+      animation: floatHero 6s ease-in-out infinite;
+    }
+    @keyframes floatHero {
+      0% { transform: translateY(0) translateX(0); opacity: 0.7; }
+      50% { transform: translateY(-10px) translateX(4px); opacity: 1; }
+      100% { transform: translateY(0) translateX(0); opacity: 0.7; }
+    }
+
+    /* Quote rotator */
+    .quote {
+      font-size: 14px; color: #a0707f; margin-top: 12px;
+    }
+
+    /* ---------------------------------------------------------
+       Info chips below hero
+       --------------------------------------------------------- */
+    .info-chips {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px;
+    }
+    .chip {
+      background: #fff; color: #7a5260; border: 1px solid #ffe3ea;
+      border-radius: 999px; padding: 6px 10px; font-size: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------------------------------------------------------
+       Sections base
+       --------------------------------------------------------- */
+    section { padding: 60px 16px; }
+    .section-wrap { max-width: 980px; margin: 0 auto; }
+    .section-title {
+      font-size: 24px; font-weight: 600; color: #b55c6e;
+      margin-bottom: 10px; text-align: center;
+    }
+    .section-desc {
+      font-size: 14px; color: #9a6b79; text-align: center; margin-bottom: 18px;
+    }
+    .divider {
+      width: 82px; height: 6px; border-radius: 999px;
+      margin: 8px auto 22px; background: linear-gradient(90deg, #ffd1dc, #ff9ab3);
+      box-shadow: var(--shadow);
+    }
+
+    .card {
+      background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 18px; border: 1px solid #ffe3ea;
+    }
+    .letter { background: linear-gradient(180deg, #fff, #fff8fb); }
+    .letter p { color: #4a4a4a; line-height: 1.9; margin: 10px 0; font-size: 16px; }
+
+    .letter-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-mini {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid #ffd7df;
+      background: #fff; color: #b55c6e; cursor: pointer;
+      transition: background .15s ease, transform .15s ease; font-size: 14px;
+    }
+    .btn-mini:hover { background: #fff6fa; transform: translateY(-1px); }
+
+    /* Print-friendly */
+    @media print {
+      header, .progress-bar, .btns, .letter-actions, .memories, .promises, .final, .back-to-top, .surprise-overlay, .hearts, .info-chips {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .letter { box-shadow: none; border: none; }
+      section { padding: 0; }
+      .section-title { text-align: left; }
+    }
+
+    /* ---------------------------------------------------------
+       Love Timer Section
+       --------------------------------------------------------- */
+    .timer {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .timer { grid-template-columns: repeat(4, 1fr); }
+    }
+    .timer-item {
+      background: #fff; border: 1px solid #ffe3ea; border-radius: 10px;
+      padding: 12px; text-align: center; color: #7a5260; box-shadow: var(--shadow);
+    }
+    .timer-item .value { font-weight: 600; color: #b55c6e; font-size: 18px; }
+
+    /* ---------------------------------------------------------
+       Memories Section
+       --------------------------------------------------------- */
+    .memories-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    @media (min-width: 720px) { .memories-grid { grid-template-columns: repeat(3, 1fr); } }
+    .polaroid {
+      background: #fff; border-radius: 8px; padding: 8px 8px 16px;
+      box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+      border: 1px solid #ffe3ea; transform: rotate(-1deg);
+      transition: transform .2s ease, box-shadow .2s ease;
+      display: flex; flex-direction: column; align-items: center; cursor: pointer;
+      will-change: transform;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(1.2deg); }
+    .polaroid:hover { transform: translateY(-3px); box-shadow: 0 26px 40px rgba(0,0,0,0.12); }
+    .polaroid img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; }
+    .caption { margin-top: 8px; font-size: 13px; color: #7a5260; text-align: center; }
+
+    /* Lightbox modal */
+    .modal {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      position: relative; background: #fff; border-radius: 12px; padding: 10px;
+      max-width: 90vw; max-height: 85vh; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .modal-img { display: block; max-width: 80vw; max-height: 70vh; object-fit: contain; border-radius: 8px; }
+    .modal-close, .modal-prev, .modal-next {
+      position: absolute; top: 10px; background: #fff; border: 1px solid #ffd7df; color: #b55c6e;
+      border-radius: 999px; font-size: 13px; padding: 8px 12px; cursor: pointer; box-shadow: var(--shadow);
+      user-select: none;
+    }
+    .modal-close { right: 10px; }
+    .modal-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+    .modal-next { right: 10px; top: 50%; transform: translateY(-50%); }
+
+    /* ---------------------------------------------------------
+       Promises Section
+       --------------------------------------------------------- */
+    .promises-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .promises-grid { grid-template-columns: repeat(3, 1fr); } }
+    .promise-card {
+      background: #fff; padding: 16px; border-radius: var(--radius); border: 1px solid #ffe3ea; box-shadow: var(--shadow);
+      min-height: 100px; display: grid; place-items: center; text-align: center; color: #7a5260; font-weight: 500;
+      transform: translateY(16px); opacity: 0; transition: transform .6s ease, opacity .6s ease, box-shadow .2s ease;
+    }
+    .promise-card:hover { box-shadow: 0 18px 38px rgba(255,154,179,0.18); }
+    .promise-card.revealed { transform: translateY(0); opacity: 1; }
+
+    /* ---------------------------------------------------------
+       Final Section + Toast + Hearts
+       --------------------------------------------------------- */
+    .final h2 { font-size: clamp(22px, 5.5vw, 34px); color: #b55c6e; text-align: center; }
+    .final-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #fff; color: #7a5260; border: 1px solid #ffd7df; border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow);
+      z-index: 60; display: none; font-size: 14px;
+    }
+    .toast.show { display: block; }
+
+    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 55; }
+    .heart {
+      position: absolute; color: #ff9ab3; font-size: 18px; animation: floatUp 2.6s ease-in forwards; opacity: 0.9;
+      text-shadow: 0 4px 12px rgba(255, 154, 179, 0.6);
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      60% { opacity: 1; }
+      100% { transform: translateY(-160px) scale(1.4); opacity: 0; }
+    }
+
+    /* ---------------------------------------------------------
+       Surprise Mode
+       --------------------------------------------------------- */
+    body.surprise {
+      background: radial-gradient(1200px 600px at 50% 20%, #ffe3ea 10%, #fff6ea 40%, #ffffff 100%);
+    }
+    .surprise-overlay {
+      position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 20; pointer-events: none;
+    }
+    body.surprise .surprise-overlay { display: flex; }
+    .surprise-message {
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(6px); border: 1px solid #ffd7df; border-radius: 16px; padding: 16px 18px;
+      color: #b55c6e; font-weight: 600; box-shadow: var(--shadow); opacity: 0; transform: translateY(8px); animation: fadeIn .8s ease forwards;
+      text-align: center;
+    }
+    .surprise-controls {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px;
+    }
+    .surprise-select, .surprise-range {
+      border-radius: 10px; border: 1px solid #ffd7df; padding: 8px 10px; font-size: 13px; color: #7a5260; background: #fff;
+    }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+    .sparkle {
+      position: fixed; background: radial-gradient(circle, #ffd1dc 0%, rgba(255,255,255,0) 60%); width: 10px; height: 10px; border-radius: 50%;
+      mix-blend-mode: screen; opacity: 0; animation: sparkleFloat 3s ease-in-out infinite;
+    }
+    @keyframes sparkleFloat {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      30% { opacity: 0.9; }
+      100% { transform: translateY(-30px) scale(1.4); opacity: 0; }
+    }
+
+    /* ---------------------------------------------------------
+       Back to top
+       --------------------------------------------------------- */
+    .back-to-top {
+      position: fixed; bottom: 18px; right: 18px; background: #fff; border: 1px solid #ffd7df; color: #b55c6e; border-radius: 999px;
+      padding: 10px 12px; box-shadow: var(--shadow); cursor: pointer; z-index: 40; font-size: 13px; display: none;
+    }
+    .back-to-top.show { display: block; }
+
+    /* ---------------------------------------------------------
+       Accessibility: reduce motion
+       --------------------------------------------------------- */
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .polaroid, .promise-card, .surprise-message, .heart, .float-heart { transition: none !important; animation: none !important; }
+      .sparkle { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- scroll progress -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Sticky header -->
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">🤍 ง้อเมีย <span class="brand-badge">For Sham</span></div>
+      <nav aria-label="เมนูหลัก">
+        <a href="#home">Home</a>
+        <a href="#letter">Letter</a>
+        <a href="#timer">Moments</a>
+        <a href="#memories">Memories</a>
+        <a href="#promises">Promises</a>
+        <a href="#final">Final</a>
+      </nav>
+    </div>
+  </header>
+<audio id="bgm" autoplay muted loop>
+  <source src="Aplao.mp3" type="audio/mpeg">
+</audio>
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero" aria-label="ช่วงแรกพบ">
+      <!-- floating hearts decoration -->
+      <div class="float-heart" style="left: 10%; top: 15%;">❤</div>
+      <div class="float-heart" style="left: 80%; top: 25%;">❤</div>
+      <div class="float-heart" style="left: 20%; top: 70%;">❤</div>
+      <div class="float-heart" style="left: 70%; top: 75%;">❤</div>
+
+      <div class="hero-inner">
+        <h1>เว้บง้อพี่แชมสุดสวย</h1>
+        <p id="heroSub">ขอโทษที่ทำตัวแย่ใส่ มาเริ่มต้นใหม่กันได้มั้ยคับ</p>
+
+
+        <div class="btns" style="margin-top: 12px;">
+          <button class="btn btn-primary" id="toLetterBtn">เลื่อนลง</button>
+        </div>
+
+        <div class="quote" id="quote">“เรามาเลี้ยงแกสบี้ด้วยกันนะ ิิ”</div>
+      </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section id="letter" aria-label="จดหมายจากใจ">
+      <div class="section-wrap">
+        <h2 class="section-title">For Sham</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="section-desc">เค้าตั้งใจเขียนจิงๆๆนะ</p>
+
+        <article class="card letter" aria-label="เนื้อหาจดหมาย" id="letterCard">
+          <p>เค้าอยากบอกว่าทุกช่วงเวลาที่มีคุนอยู่ข้างๆ ทำให้เค้าสบายใจตลอด แม้เค้าจะพลาดและทำให้คุนเสียใจ แต่ความรู้สึกที่มีต่อคุนไม่เคยเปลี่ยนไปเลย</p>
+          <p>เค้าได้ทบทวนตัวเองและเข้าใจมากขึ้นว่าต้องฟัง ต้องใส่ใจ และต้องดูแลหัวใจของคุนให้ดี เค้าอยากเป็นพื้นที่ที่ปลอดภัยของคุนอีกครั้งจริงๆนะ</p>
+          <p>ขอโทษจริงๆ สำหรับความผิดพลาดที่ผ่านมา เค้าไม่อยากให้ความสัมพันธ์ของเราจบลงแบบนี้ แต่อยากให้มันเติบโตไปด้วยกันนะที่รัก</p>
+          <p>เค้าสัญญาว่าจะฟังคุนให้มากขึ้น จะไม่ปล่อยให้คุนร้องไห้คนเดียว และจะให้ความสำคัญกับความรู้สึกของคุนเสมอ</p>
+          <p>ถ้าคุนพร้อม ขอเค้าเริ่มใหม่อีกครั้งได้ไหม เค้าจะค่อยๆ เดินจับมือไปด้วยกัน ไม่รีบ</p>
+          <p>เค้าพร้อมจะปรับตัวกับคุนอีกครั้ง เพื่อให้คุนมั่นใจว่าความรักของเค้าไม่เคยหายไปไหนเลย</p>
+          <p>แม้ทางข้างหน้ามันจะไม่ง่าย แต่เค้าจะจับมือคุนและค่อยๆเดิน ผ่านวันดีและวันที่ร้ายไปด้วยกัน ขอให้คุนรู้ไว้ว่าเค้ายังมีคุนเป็นคำตอบเสมอ</p>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- Love Timer (Moments) -->
+    <section id="timer" aria-label="ช่วงเวลาของเรา">
+      <div class="section-wrap">
+        <h2 class="section-title">นานแค่ไหนแล้วหนา</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="section-desc">ตั้งแต่วันที่เราได้เจอกัน เค้ารู้สึกโชคดีที่มีคุนทุกวันเลยนะ</p>
+
+        <div class="card">
+          <div class="timer" id="timerGrid">
+            <div class="timer-item">
+              <div class="label">วัน</div>
+              <div class="value" id="days">–</div>
+            </div>
+            <div class="timer-item">
+              <div class="label">ชั่วโมง</div>
+              <div class="value" id="hours">–</div>
+            </div>
+            <div class="timer-item">
+              <div class="label">นาที</div>
+              <div class="value" id="minutes">–</div>
+            </div>
+            <div class="timer-item">
+              <div class="label">วินาที</div>
+              <div class="value" id="seconds">–</div>
+            </div>
+          </div>
+          <p style="text-align:center; color:#9a6b79; margin-top:12px; font-size:13px;">
+            วันที่เจอกันครั้งแรก <span id="firstMeetLabel">2024-11-08</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memories Section -->
+    <section id="memories" class="memories" aria-label="ความทรงจำ">
+      <div class="section-wrap">
+        <h2 class="section-title">Memory !</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="section-desc">กดดูรูปใหญ่ๆได้้</p>
+
+        <div class="memories-grid" id="memoriesGrid">
+          <div class="polaroid" data-index="0" tabindex="0" aria-label="ภาพความทรงจำ 1">
+            <img src="S__4276256.jpg" alt="" />
+            <div class="caption">บางแสน บางจัย</div>
+          </div>
+          <div class="polaroid" data-index="1" tabindex="0" aria-label="ภาพความทรงจำ 2">
+            <img src="S__4276255_0.jpg" alt="" />
+            <div class="caption">ถ่ายรูปก่อนนอนค้าบ</div>
+          </div>
+          <div class="polaroid" data-index="2" tabindex="0" aria-label="ภาพความทรงจำ 3">
+            <img src="S__4276254_0.jpg" alt="" />
+            <div class="caption">ทริปหัวหินกะครอบครัวคุนน</div>
+          </div>
+          <div class="polaroid" data-index="3" tabindex="0" aria-label="ภาพความทรงจำ 4">
+            <img src="S__4276253_0.jpg" alt="" />
+            <div class="caption">รักเด้ฟ รักคุน</div>
+          </div>
+          <div class="polaroid" data-index="4" tabindex="0" aria-label="ภาพความทรงจำ 5">
+            <img src="S__4276252_0.jpg" alt="" />
+            <div class="caption">แชมพาเรียน</div>
+          </div>
+          <div class="polaroid" data-index="5" tabindex="0" aria-label="ภาพความทรงจำ 6">
+            <img src="S__4276251_0.jpg" alt="" />
+            <div class="caption">แชมพาเรียน 2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lightbox Modal -->
+      <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="ดูรูปใหญ่">
+        <div class="modal-content">
+          <img class="modal-img" id="lightboxImg" alt="รูปใหญ่" />
+          <button class="modal-prev" id="modalPrev" aria-label="ก่อนหน้า">‹</button>
+          <button class="modal-next" id="modalNext" aria-label="ถัดไป">›</button>
+          <button class="modal-close" id="modalClose" aria-label="ปิด">ปิด</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises Section -->
+    <section id="promises" aria-label="คำสัญญาใหม่">
+      <div class="section-wrap">
+        <h2 class="section-title">คำสัญญา</h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p class="section-desc">คืนดีกันน้าค้าบบบบ</p>
+
+        <div class="promises-grid">
+          <div class="promise-card">เค้าจะฟังก่อนที่จะเถียง</div>
+          <div class="promise-card">จะไม่ทำให้คุนร้องไห้คนเดียว</div>
+          <div class="promise-card">จะไม่ใจร้อนกับคุนอีก</div>
+          <div class="promise-card">จะสร้างความเชื่อใจให้คุนใหม่</div>
+          <div class="promise-card">เค้าจะทำให้คุณไว้ใจและไม่ทำให้มีแผลในใจอีก</div>
+          <div class="promise-card">จะเป็นผู้นำและผู้ตามที่ดี</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Section -->
+    <section id="final" class="final" aria-label="คำขอจากหัวใจ">
+      <div class="section-wrap">
+        <h2>กลับมาคบกันใหม่ได้ไหมครับพี่แชม</h2>
+        <div class="divider" aria-hidden="true"></div>
+
+        <div class="final-actions">
+          <button class="btn btn-primary" id="acceptBtn">ให้โอกาสเค้าอีกครั้ง</button>
+          <button class="btn btn-ghost" id="thinkBtn">NO</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Surprise overlay + sparkles + audio + controls -->
+  <div class="surprise-overlay" aria-hidden="true">
+    <div>
+      <div class="surprise-message">ขอเราเริ่มใหม่อีกครั้งได้ไหม…</div>
+      <div class="surprise-controls">
+        <label>
+          เพลง:
+          <select id="trackSelect" class="surprise-select" aria-label="เลือกเพลงบรรเลง">
+            <option value="https://cdn.pixabay.com/download/audio/2022/10/04/audio_69e36fbf7f.mp3?filename=calm-piano-logo-121198.mp3">Calm Piano</option>
+            <option value="https://cdn.pixabay.com/download/audio/2022/03/14/audio_7af9b68c7f.mp3?filename=calm-ambient-110258.mp3">Calm Ambient</option>
+            <option value="https://cdn.pixabay.com/download/audio/2022/06/02/audio_8b467b900a.mp3?filename=romantic-112199.mp3">Romantic</option>
+          </select>
+        </label>
+        <label>
+          เสียง:
+          <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="0.35" class="surprise-range" aria-label="ปรับระดับเสียง">
+        </label>
+      </div>
+    </div>
+  </div>
+  <audio id="bgm" preload="none">
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/04/audio_69e36fbf7f.mp3?filename=calm-piano-logo-121198.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- hearts layer -->
+  <div class="hearts" id="heartsLayer"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="กลับไปบนสุด">▲ กลับขึ้นบน</button>
+
+  <script>
+
+  document.addEventListener("click", function() {
+    const music = document.getElementById("bgm");
+    music.muted = false;
+    music.play();
+  }, { once: true });
+
+    /* ---------------------------------------------------------
+       Utilities
+       --------------------------------------------------------- */
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => document.querySelectorAll(sel);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showToast(msg, timeout = 1800) {
+      const toast = $('#toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), timeout);
+    }
+
+    /* ---------------------------------------------------------
+       Scroll Progress + Back to Top
+       --------------------------------------------------------- */
+    const progressBar = $('#progressBar');
+    const backToTop = $('#backToTop');
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      progressBar.style.width = progress + '%';
+      if (scrollTop > 320) backToTop.classList.add('show'); else backToTop.classList.remove('show');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ---------------------------------------------------------
+       Hero: smooth scroll + quote rotator + gentle typewriter
+       --------------------------------------------------------- */
+    $('#toLetterBtn').addEventListener('click', () => {
+      document.getElementById('letter').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    const quotes = [
+      '“เรามาเลี้ยงแกสบี้ด้วยกันนะ ิิ”',
+      '“เค้าจะพยายามเข้าใจคุณ”',
+      '“เค้าจะไม่ให้ปล่อยให้คุณร้องไห้คนเดียวอีก”',
+      '“ให้โอกาสเค้าเริ่มใหม่อีกครั้งนะ”'
+    ];
+    let qIndex = 0;
+    setInterval(() => {
+      qIndex = (qIndex + 1) % quotes.length;
+      $('#quote').textContent = quotes[qIndex];
+    }, 3000);
+
+    function typewriter(el, text, speed = 40) {
+      if (prefersReducedMotion) { el.textContent = text; return; }
+      el.textContent = '';
+      let i = 0;
+      const t = setInterval(() => {
+        el.textContent += text[i++];
+        if (i >= text.length) clearInterval(t);
+      }, speed);
+    }
+    typewriter($('#heroSub'), 'ขอโทษที่ทำตัวแย่ใส่ มาเริ่มต้นใหม่กันได้มั้ยคับ', 36);
+
+    /* ---------------------------------------------------------
+       Surprise Mode: gradient, sparkles, audio, controls
+       --------------------------------------------------------- */
+    const bgm = $('#bgm');
+    const trackSelect = $('#trackSelect');
+    const volumeRange = $('#volumeRange');
+    let surpriseOn = false;
+    let sparkleNodes = [];
+    const surpriseOffBtn = document.createElement('button');
+    surpriseOffBtn.textContent = 'ปิดโหมดพิเศษ';
+    surpriseOffBtn.className = 'btn btn-ghost';
+    surpriseOffBtn.style.marginTop = '14px';
+    const heroBtns = document.querySelector('.btns');
+
+    function createSparkles(count = 28) {
+      const actual = prefersReducedMotion ? Math.max(0, Math.floor(count / 4)) : count;
+      for (let i = 0; i < actual; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.top = Math.random() * 100 + 'vh';
+        s.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+        s.style.opacity = (0.6 + Math.random() * 0.4).toFixed(2);
+        document.body.appendChild(s);
+        sparkleNodes.push(s);
+      }
+    }
+    function clearSparkles() {
+      sparkleNodes.forEach(n => n.remove());
+      sparkleNodes = [];
+    }
+
+    function enableSurprise() {
+      if (surpriseOn) return;
+      surpriseOn = true;
+      document.body.classList.add('surprise');
+      document.querySelector('.surprise-overlay').style.display = 'flex';
+      createSparkles(28);
+      heroBtns.appendChild(surpriseOffBtn);
+      bgm.volume = parseFloat(volumeRange.value || '0.35');
+      bgm.play().catch(() => {});
+    }
+    function disableSurprise() {
+      if (!surpriseOn) return;
+      surpriseOn = false;
+      document.body.classList.remove('surprise');
+      document.querySelector('.surprise-overlay').style.display = 'none';
+      clearSparkles();
+      if (surpriseOffBtn.parentElement) surpriseOffBtn.parentElement.removeChild(surpriseOffBtn);
+      bgm.pause(); bgm.currentTime = 0;
+    }
+    surpriseOffBtn.addEventListener('click', disableSurprise);
+
+    trackSelect.addEventListener('change', () => {
+      const src = trackSelect.value;
+      const wasPlaying = !bgm.paused;
+      bgm.pause();
+      bgm.src = src;
+      if (wasPlaying) bgm.play().catch(() => {});
+    });
+    volumeRange.addEventListener('input', () => {
+      bgm.volume = parseFloat(volumeRange.value);
+    });
+
+    /* ---------------------------------------------------------
+       Letter Actions: TTS, Stop, Copy, Print
+       --------------------------------------------------------- */
+    const letterText = Array.from($('#letterCard').querySelectorAll('p')).map(p => p.textContent).join('\n\n');
+    let ttsUtterance = null;
+
+    function speakLetter() {
+      if (!('speechSynthesis' in window)) { showToast('อุปกรณ์ไม่รองรับการอ่านออกเสียง'); return; }
+      window.speechSynthesis.cancel();
+      ttsUtterance = new SpeechSynthesisUtterance(letterText);
+      const voices = window.speechSynthesis.getVoices();
+      const thaiVoice = voices.find(v => /Thai|TH|th/i.test(v.lang));
+      if (thaiVoice) ttsUtterance.voice = thaiVoice;
+      ttsUtterance.rate = 0.95; ttsUtterance.pitch = 1;
+      window.speechSynthesis.speak(ttsUtterance);
+    }
+    function stopSpeak() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      ttsUtterance = null;
+    }
+    /* ---------------------------------------------------------
+       Love Timer since first meet (no storage)
+       --------------------------------------------------------- */
+    const firstMeetDate = new Date('2024-11-08T00:00:00');
+    $('#firstMeetLabel').textContent = '2024-11-08';
+    function renderTimer() {
+      const now = new Date();
+      const diffMs = now - firstMeetDate;
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+      const secs = Math.floor((diffMs / 1000) % 60);
+      $('#days').textContent = days.toString();
+      $('#hours').textContent = hours.toString().padStart(2, '0');
+      $('#minutes').textContent = mins.toString().padStart(2, '0');
+      $('#seconds').textContent = secs.toString().padStart(2, '0');
+    }
+    renderTimer();
+    setInterval(renderTimer, 1000);
+
+    /* ---------------------------------------------------------
+       Memories: Lightbox + next/prev + ESC + swipe gesture
+       --------------------------------------------------------- */
+    const images = Array.from($('#memoriesGrid').querySelectorAll('.polaroid img'));
+    const modal = $('#lightbox'), modalImg = $('#lightboxImg');
+    const modalPrev = $('#modalPrev'), modalNext = $('#modalNext'), modalClose = $('#modalClose');
+    let currentIndex = 0;
+
+    function openModal(idx) { currentIndex = idx; modalImg.src = images[currentIndex].src; modal.classList.add('show'); }
+    function closeModal() { modal.classList.remove('show'); }
+    function nextImg() { currentIndex = (currentIndex + 1) % images.length; modalImg.src = images[currentIndex].src; }
+    function prevImg() { currentIndex = (currentIndex - 1 + images.length) % images.length; modalImg.src = images[currentIndex].src; }
+
+    $$('#memoriesGrid .polaroid').forEach((card, idx) => {
+      card.addEventListener('click', () => openModal(idx));
+      card.addEventListener('keyup', (e) => { if (e.key === 'Enter') openModal(idx); });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalNext.addEventListener('click', nextImg);
+    modalPrev.addEventListener('click', prevImg);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('show')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight') nextImg();
+      if (e.key === 'ArrowLeft') prevImg();
+    });
+
+    // swipe gestures
+    let touchStartX = null;
+    modal.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    modal.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) { if (dx < 0) nextImg(); else prevImg(); }
+      touchStartX = null;
+    }, { passive: true });
+
+    /* ---------------------------------------------------------
+       Promises reveal (IntersectionObserver)
+       --------------------------------------------------------- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    $$('.promise-card').forEach(card => observer.observe(card));
+
+    /* ---------------------------------------------------------
+       Final actions: hearts + toasts + popup
+       --------------------------------------------------------- */
+    const heartsLayer = $('#heartsLayer');
+
+    function spawnHearts(count = 18) {
+      const actual = prefersReducedMotion ? Math.max(0, Math.floor(count / 4)) : count;
+      for (let i = 0; i < actual; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = '❤';
+        h.style.left = (10 + Math.random() * 80) + 'vw';
+        h.style.bottom = (10 + Math.random() * 20) + 'px';
+        h.style.fontSize = (16 + Math.random() * 16) + 'px';
+        h.style.animationDuration = (2.2 + Math.random() * 1.2) + 's';
+        heartsLayer.appendChild(h);
+        setTimeout(() => h.remove(), 3000);
+      }
+    }
+
+    $('#acceptBtn').addEventListener('click', () => {
+      spawnHearts(22);
+      showToast('ขอบคุณนะ 🤍');
+      setTimeout(() => {
+        alert('ขอบคุณที่ให้โอกาสเค้าอีกครั้งนะ\nเค้าจะรักษาโอกาสที่เธอให้มาให้ดีที่สุด 🤍');
+      }, 300);
+    });
+    $('#thinkBtn').addEventListener('click', () => {
+      showToast('ERROR ต้องกดให้โอกาสเค้าอีกครั้งเท่านั้น');
+    });
+
+    /* ---------------------------------------------------------
+       Web Share API + fallback
+       --------------------------------------------------------- */
+    $('#shareBtn').addEventListener('click', async () => {
+      const shareData = { title: document.title, text: 'หน้าเล็ก ๆ จากใจของเรา', url: location.href };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch (e) {}
+      } else {
+        try { await navigator.clipboard.writeText(location.href); showToast('คัดลอกลิงก์แล้ว 🤍'); }
+        catch { prompt('คัดลอกลิงก์หน้านี้:', location.href); }
+      }
+    });
+
+    /* ---------------------------------------------------------
+       Accessibility helpers
+       --------------------------------------------------------- */
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.tagName === 'BUTTON') e.preventDefault();
+    });
+    if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = () => {}; }
+  </script>
+</body>
+</html>
